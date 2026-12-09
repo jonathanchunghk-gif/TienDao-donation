@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>香港天道福音中心（HKTDGC）× 123 Let’s Go 福音行動</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Chinese TC first + Charter serif/sans) */
+      --font-headline: 'Noto Serif TC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --navy-tint-subtle: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+      --navy-border-subtle: color-mix(in srgb, var(--outline) 45%, var(--primary));
+      --positive-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+
+      /* Shared tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--brass-on-navy);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Institutional Bar & Hero Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-heavy);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .top-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--navy-border-subtle);
+    }
+
+    .brand-mark {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brass-on-navy);
+    }
+
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+
+    .anchor-link {
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .anchor-link:hover {
+      color: var(--brass-on-navy);
+      border-bottom-color: var(--brass-on-navy);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brass-on-navy);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      letter-spacing: -0.01em;
+    }
+
+    .title-band .lede {
+      color: var(--lede-on-navy);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .btn-hero-primary {
+      background: var(--brass-on-navy);
+      color: var(--primary);
+      border: 1px solid var(--brass-on-navy);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      font-weight: 600;
+      font-size: var(--body-size);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--on-primary);
+    }
+
+    .btn-hero-secondary {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--brass-on-navy);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--body-size);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-hero-secondary:hover {
+      background: var(--navy-tint-subtle);
+    }
+
+    .hero-schematic-box {
+      background: var(--navy-tint-subtle);
+      border: 1px solid var(--navy-border-subtle);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .hero-schematic-caption {
+      font-size: var(--label-size);
+      color: var(--brass-on-navy);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .hero-verse {
+      margin: var(--space-md) 0 0;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--navy-border-subtle);
+      font-family: var(--font-headline);
+      font-size: var(--body-size);
+      color: var(--on-primary);
+      line-height: 1.6;
+    }
+
+    .hero-verse cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--brass-on-navy);
+      margin-top: var(--space-xs);
+    }
+
+    /* Statement Figures */
+    .figure-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .figure-delta {
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta-positive {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Buttons & Controls */
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .stamp-tag-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .stamp-tag-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section 1: 5 Core Strategies Asymmetric Split */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .strategy-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .strategy-item:hover {
+      background: var(--surface-container);
+    }
+
+    .strategy-item[aria-selected="true"] {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .strategy-num {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+
+    .strategy-item[aria-selected="true"] .strategy-num {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .strategy-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .strategy-summary {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .dossier-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .meta-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .meta-kv-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .meta-kv-val {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .svg-frame {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Section 2: 3-5 Cross Church & 5-4-3 & Baozi Simulator */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .leaf-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+    }
+
+    .leaf-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card-inner-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 440px) {
+      .card-inner-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @container (max-width: 439px) {
+      .card-inner-grid { grid-template-columns: 1fr; }
+    }
+
+    .sub-ledger {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .sub-ledger-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+    }
+
+    .sub-ledger p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.6;
+    }
+
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .timeline-node {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .timeline-desc {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Baozi Simulator */
+    .baozi-strip {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .baozi-step-btn {
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .baozi-step-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .baozi-step-btn.is-eaten {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .baozi-step-btn.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .baozi-step-btn.is-harvest {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .baozi-readout {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 3: Dashboard & Chart */
+    .dashboard-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chart-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .chart-container {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+
+    /* Tables (Charter style: no vertical lines, surface-container-high header) */
+    .table-scroll {
+      overflow-x: auto;
+      border-bottom: var(--brass-rule);
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    table.charter-table thead th.num,
+    table.charter-table tbody td.num,
+    table.charter-table tfoot td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.charter-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    table.charter-table tbody tr.is-done {
+      background: var(--positive-wash);
+    }
+
+    table.charter-table tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      background: var(--surface-container-low);
+    }
+
+    /* Section 4: 5-Minute Gospel & Multilingual */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .station-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .station-card.is-active {
+      background: var(--primary-container);
+      border-top: 3px solid var(--primary);
+    }
+
+    .station-step-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .station-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .scripture-quote {
+      background: var(--background);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      line-height: 1.6;
+      margin: var(--space-xs) 0;
+    }
+
+    .practice-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .timer-readout {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Section 5: SOP Checkbox & Progress */
+    .sop-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .progress-track {
+      width: 220px;
+      height: 8px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .sop-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .sop-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Section 6: 4 Support Tiers & Contact */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .tier-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .tier-card.is-selected {
+      background: var(--primary-container);
+      border-top: 3px solid var(--primary);
+    }
+
+    .tier-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .charter-input,
+    .charter-select,
+    .charter-textarea {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: var(--body-size);
+      width: 100%;
+    }
+
+    .charter-select {
+      padding-right: var(--space-xl);
+    }
+
+    .charter-input:focus,
+    .charter-select:focus,
+    .charter-textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .contact-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .contact-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      background: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-layout,
+      .dashboard-split,
+      .practice-bar {
+        grid-template-columns: 1fr;
+      }
+      .baozi-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+      .anchor-nav {
+        gap: var(--space-xs) var(--space-md);
+      }
+      .progress-track {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="top-nav-row">
+        <div class="brand-mark">HKTDGC · 香港天道福音中心 × 123 LET’S GO 福音行動</div>
+        <nav class="anchor-nav" aria-label="頁面章節導覽">
+          <a class="anchor-link" href="#strategies">五大核心策略</a>
+          <a class="anchor-link" href="#movement">3–5 跨教會戰略</a>
+          <a class="anchor-link" href="#dashboard">香港前線數據</a>
+          <a class="anchor-link" href="#gospel-5min">五分鐘福音四站</a>
+          <a class="anchor-link" href="#sop">福音點 8 步驟 SOP</a>
+          <a class="anchor-link" href="#support">奉獻與聯繫</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">基督特使收割運動 · 聽道更要行道（雅各書 1:22–23）</p>
+          <h1>走出教會四面牆，成為基督的特使</h1>
+          <p class="lede">
+            在後疫情時代的孤單與迷失中，香港天道福音中心（HKTDGC）承接美國灣區「123 Let’s Go 福音行動」跨教會收割經驗，以「禮物式接觸」與「五分鐘福音」走入社區、商場、公園與市井，連結香港眾教會把救恩與祝福帶進人群。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-hero-primary" href="#gospel-5min">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span>體驗五分鐘福音四站</span>
+            </a>
+            <a class="btn-hero-secondary" href="#sop">
+              <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              <span>成為福音點合作教會</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-schematic-box" aria-label="123 Let's Go 福音收割流程圖解">
+          <p class="hero-schematic-caption">初代教會外展收割路徑（Harvest Mindset）</p>
+          <svg viewBox="0 0 380 148" width="100%" role="img" aria-label="從社區送禮接觸、五分鐘福音、到黃金48小時教會落戶的三段式收割橋樑圖">
+            <rect x="6" y="20" width="104" height="68" rx="2" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="58" y="45" text-anchor="middle" fill="var(--brass-on-navy)" font-size="11" font-weight="600">01 社區送禮</text>
+            <text x="58" y="65" text-anchor="middle" fill="var(--on-primary)" font-size="11">福袋開路</text>
+            <text x="58" y="80" text-anchor="middle" fill="var(--lede-on-navy)" font-size="10">降低防備心</text>
+
+            <line x1="110" y1="54" x2="136" y2="54" stroke="var(--brass-on-navy)" stroke-width="1.5"/>
+            <polygon points="136,50 144,54 136,58" fill="var(--brass-on-navy)"/>
+
+            <rect x="144" y="20" width="104" height="68" rx="2" fill="none" stroke="var(--on-primary)" stroke-width="1.5"/>
+            <text x="196" y="45" text-anchor="middle" fill="var(--brass-on-navy)" font-size="11" font-weight="600">02 五分鐘福音</text>
+            <text x="196" y="65" text-anchor="middle" fill="var(--on-primary)" font-size="11">照稿朗讀四站</text>
+            <text x="196" y="80" text-anchor="middle" fill="var(--lede-on-navy)" font-size="10">聖靈親自動工</text>
+
+            <line x1="248" y1="54" x2="274" y2="54" stroke="var(--brass-on-navy)" stroke-width="1.5"/>
+            <polygon points="274,50 282,54 274,58" fill="var(--brass-on-navy)"/>
+
+            <rect x="282" y="20" width="92" height="68" rx="2" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="328" y="45" text-anchor="middle" fill="var(--brass-on-navy)" font-size="11" font-weight="600">03 黃金 48h</text>
+            <text x="328" y="65" text-anchor="middle" fill="var(--on-primary)" font-size="11">週日主日落戶</text>
+            <text x="328" y="80" text-anchor="middle" fill="var(--lede-on-navy)" font-size="10">六課初信栽培</text>
+
+            <line x1="6" y1="112" x2="374" y2="112" stroke="var(--navy-border-subtle)" stroke-width="1"/>
+            <text x="190" y="132" text-anchor="middle" fill="var(--lede-on-navy)" font-size="10.5">兩人／家庭組隊・不靠口才・不爭辯・十個包子忠心撒種收割</text>
+          </svg>
+          <blockquote class="hero-verse">
+            「你們應該做行道的人，不要只做聽道的人，自己欺騙自己。」
+            <cite>—— 雅各書 1:22 環譯本（「123」行動命名之屬靈根基）</cite>
+          </blockquote>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Opening Statement Figures -->
+    <section aria-label="事工關鍵成果摘要" class="reveal-item">
+      <div class="figure-grid-3">
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">美國三藩市灣區累積（2022.12–2026.08）</div>
+            <p class="figure-value">46,000+ 人次</p>
+          </div>
+          <div class="figure-delta">連結 179+ 間教會、21 個機構・見證 2,400+ 人決志信主</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">香港首十個月前線實戰（2026.01 起）</div>
+            <p class="figure-value">655 位市民</p>
+          </div>
+          <div class="figure-delta-positive">411 人停步聽道・166 人決志・每月福音點增至 2 個</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">香港跨教會連結與拓展目標</div>
+            <p class="figure-value">10+ 間堂會</p>
+          </div>
+          <div class="figure-delta">2026.03.16 HKTDGC 正式成立・2027 年預計再增 3–4 間教會</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: 5 Core Strategies -->
+    <section id="strategies" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 01 · HKTDGC FIVE CORE STRATEGIES</p>
+          <h2>香港天道福音中心「五大核心策略」</h2>
+        </div>
+        <p class="section-intro">
+          秉持「廣傳福音、裝備信徒」的初心，於 2026 年 3 月 16 日正式成立的香港天道福音中心（HKTDGC），透過以下五大策略推展城市福音與門徒培育事工。點擊任一策略可檢視詳細裝備與執行重點。
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="strategy-list" role="tablist" aria-label="五大核心策略列表">
+          <button type="button" class="strategy-item" role="tab" aria-selected="true" id="strat-btn-0" onclick="selectStrategy(0)">
+            <span class="strategy-num">01</span>
+            <div>
+              <h3 class="strategy-title">激活信徒</h3>
+              <p class="strategy-summary">深信每位基督徒都是基督的見證人；藉著福音與事奉訓練，裝備信徒發揮恩賜，跨出舒適圈承擔大使命。</p>
+            </div>
+          </button>
+
+          <button type="button" class="strategy-item" role="tab" aria-selected="false" id="strat-btn-1" onclick="selectStrategy(1)">
+            <span class="strategy-num">02</span>
+            <div>
+              <h3 class="strategy-title">「五夫長」靈修訓練</h3>
+              <p class="strategy-summary">以五人小組建立恆常讀經、禱告、彼此守望的群體生活，為外展事工奠定每日與神同行的屬靈根基。</p>
+            </div>
+          </button>
+
+          <button type="button" class="strategy-item" role="tab" aria-selected="false" id="strat-btn-2" onclick="selectStrategy(2)">
+            <span class="strategy-num">03</span>
+            <div>
+              <h3 class="strategy-title">「十夫長」查經訓練</h3>
+              <p class="strategy-summary">善用天道豐富的研經資源，裝備信徒掌握基礎釋經原則，培育能夠帶領查經、服事教會的屬靈領袖。</p>
+            </div>
+          </button>
+
+          <button type="button" class="strategy-item" role="tab" aria-selected="false" id="strat-btn-3" onclick="selectStrategy(3)">
+            <span class="strategy-num">04</span>
+            <div>
+              <h3 class="strategy-title">五分鐘福音收割行動</h3>
+              <p class="strategy-summary">配合香港緊湊的生活節奏，引導信徒於家庭、職場、午膳、通勤或日常相處中，以簡潔真誠方式分享福音。</p>
+            </div>
+          </button>
+
+          <button type="button" class="strategy-item" role="tab" aria-selected="false" id="strat-btn-4" onclick="selectStrategy(4)">
+            <span class="strategy-num">05</span>
+            <div>
+              <h3 class="strategy-title">「市、井、聚、散」都市宣教</h3>
+              <p class="strategy-summary">在「聚」（教會及福音中心）培育生命，再「散」回家庭、職場與市井公共空間（「井」），建立可持續倍增的宣教循環。</p>
+            </div>
+          </button>
+        </div>
+
+        <aside class="dossier-panel" id="strategy-detail-panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="stamp-tag" id="strat-badge">策略 01 · 裝備差遣</span>
+            <span class="stamp-tag stamp-tag-green" id="strat-locus">場域：堂會與個人生命</span>
+          </div>
+          <h3 id="strat-detail-title">激活信徒：人人皆祭司與基督特使</h3>
+          <p id="strat-detail-body" style="margin:0; color:var(--on-surface);">
+            突破後疫情時代內聚式聚會的慣性，喚醒信徒認識自己受託為「基督的特使」（Ambassador）與「福音精兵」的身份。透過系統化實戰培訓，協助弟兄姊妹克服膽怯與「口才不好」的迷思，從被動的聽道者轉化為主動的行道者。
+          </p>
+
+          <div class="meta-kv-grid">
+            <div>
+              <div class="meta-kv-label">核心實踐操練</div>
+              <div class="meta-kv-val" id="strat-practice">1–2 小時異象與實戰培訓、兩人／家庭出隊演練</div>
+            </div>
+            <div>
+              <div class="meta-kv-label">預期屬靈果效</div>
+              <div class="meta-kv-val" id="strat-outcome">重燃傳福音熱忱，跨越膽怯在人群中活出使命</div>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <div class="meta-kv-label" style="margin-bottom:var(--space-sm);">「市・井・聚・散」都市宣教循環示意</div>
+            <svg viewBox="0 0 360 150" width="100%" role="img" aria-label="市井聚散都市宣教四象限循環圖">
+              <line x1="180" y1="15" x2="180" y2="135" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="20" y1="75" x2="340" y2="75" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <rect id="node-ju" x="28" y="16" width="136" height="48" rx="2" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="96" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="600">聚｜教會與福音中心</text>
+              <text x="96" y="54" text-anchor="middle" fill="var(--brass-on-navy)" font-size="10">激活・五夫長・十夫長</text>
+
+              <rect id="node-san" x="196" y="16" width="136" height="48" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="264" y="37" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600">散｜家庭職場與社區</text>
+              <text x="264" y="54" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">本地・網絡＋AI・聚散宣教</text>
+
+              <rect id="node-shi" x="28" y="86" width="136" height="48" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="96" y="107" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600">市｜街市商場與日常</text>
+              <text x="96" y="124" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">午膳通勤・禮物式接觸</text>
+
+              <rect id="node-jing" x="196" y="86" width="136" height="48" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="264" y="107" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600">井｜雅各井旁生命對話</text>
+              <text x="264" y="124" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">五分鐘福音收割・帶回教會</text>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: 123 Let's Go Movement & 3-5 Cross-Church Strategy -->
+    <section id="movement" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 02 · MOVEMENT & CROSS-CHURCH FRAMEWORK</p>
+          <h2>123 Let’s Go 運動源流、「3–5」跨教會戰略與「5–4–3」跟進體系</h2>
+        </div>
+        <p class="section-intro">
+          從 2022 年 12 月 3 日三藩市灣區起步，到 2024 年聖誕引進香港新蒲崗並於 2026 年全面展開；本運動不是單一堂會的活動，而是跨教會共享資源、先收割後培訓的合一收割平台。
+        </p>
+      </div>
+
+      <!-- Historical Milestones -->
+      <div class="timeline-strip">
+        <article class="timeline-node">
+          <div class="timeline-date">2022 年 12 月 3 日</div>
+          <h3 class="timeline-title">灣區發起「商場佈道行動」</h3>
+          <p class="timeline-desc">30 多位灣區牧者領袖商討疫後宣教，取《雅各書》1:23 及發起日「12/3」定名；兩週內逾 100 位信徒響應聖誕報佳音。</p>
+        </article>
+        <article class="timeline-node">
+          <div class="timeline-date">2024 年 12 月 7 日</div>
+          <h3 class="timeline-title">福臨新蒲崗・聖誕嘉年華</h3>
+          <p class="timeline-desc">天道書樓主辦、123 Let’s Go 贊助，於彩虹道遊樂場試辦香港大型社區外展：逾 400 位街坊參與、100+ 聽道、13 人決志。</p>
+        </article>
+        <article class="timeline-node">
+          <div class="timeline-date">2026 年 1 月 – 3 月 16 日</div>
+          <h3 class="timeline-title">香港天道福音中心正式成立</h3>
+          <p class="timeline-desc">首十個月接觸 655 人、411 人聽道、166 人決志；「福音點」由每月 1 個倍增至每月 2 個，連結逾 10 間香港教會。</p>
+        </article>
+        <article class="timeline-node">
+          <div class="timeline-date">2027 年擴展展望</div>
+          <h3 class="timeline-title">再邀 3–4 間教會加入收割</h3>
+          <p class="timeline-desc">持續擴張跨教會合一平台，凝聚更多社區堂會接力擔任福音點主辦教會，讓街頭決志者就近落戶教會成長。</p>
+        </article>
+      </div>
+
+      <!-- 3-5 Cross-Church Strategy & 5-4-3 Follow-up Matrix -->
+      <div class="card-grid-2">
+        <div class="card-wrapper">
+          <article class="leaf-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <h3>「3–5」化整為零跨教會協作戰略</h3>
+              <span class="stamp-tag">平台化資源共享</span>
+            </div>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              針對中小型堂會每月獨立動員人力的困難，123 Let’s Go 透過「化整為零」模式，使每間堂會只需穩定差派精簡同工，即可與區域內 3–5 間教會合組成強大佈道精兵。
+            </p>
+            <div class="card-inner-grid">
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">每間堂會 2–3 位核心出隊</p>
+                <p>合作堂會僅需安排 2–3 位同工或幹事（含至少 1 位牧者／傳道）帶領，即可穩健參與每月第二個週六早晨出隊。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">匯聚 10–25 人區域精兵</p>
+                <p>結合 3–5 間至多間堂會力量組成 10–25 人聯合隊伍，再採「2 人男女／家庭組隊」或「3 人含守望代禱」進場。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">三大後勤資源由平台承擔</p>
+                <p>由天道福音中心統籌線上報名招募、資深隊員「一帶一」配對、福袋禮物包及保險場地協調，展現基督合一見證。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">2027 年 3–4 間新堂會增量</p>
+                <p>在現有 10+ 間合作教會基礎上，展望 2027 年再新增 3–4 間教會加入福音點輪值，深化地區覆蓋。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="leaf-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <h3>「5–4–3」收割與黃金 48 小時門徒戰略</h3>
+              <span class="stamp-tag stamp-tag-green">先收割・後栽培</span>
+            </div>
+            <p style="margin:0; color:var(--on-surface-variant);">
+              123 運動不以「街頭決志人數」為終點，而是整合三大佈道系統與「黃金 48 小時」落戶機制，確保新朋友進入教會受洗並成為門徒。
+            </p>
+            <div class="card-inner-grid">
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">「五」分鐘福音（前線收割）</p>
+                <p>簡單、直接、不跳步的現代救恩呈現；照稿朗讀讓聖靈在公共空間親自收割已預備好的莊稼。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">「四」個屬靈定律（神學骨幹）</p>
+                <p>保留四律嚴謹神學脈絡——神的愛、人的罪、基督救贖、個人回應，轉化為 5 分鐘街頭友善節奏。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">「三」福（EE）＋ EBS ／ Alpha</p>
+                <p>123 負責前線「收割」，三福佈道法與福音性查經（EBS）、啟發課程（Alpha）於教會後端接棒建立深度關係。</p>
+              </div>
+              <div class="sub-ledger">
+                <p class="sub-ledger-title">黃金 48 小時與六課初信栽培</p>
+                <p>週六晚立即關懷聯繫，週日親自接送參加主日崇拜；接續六課栽培（得救確據、禱告、真理、教會、聖靈、使命）。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interactive Ten Baozi Theory Simulator -->
+      <article class="leaf-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+          <div>
+            <h3>互動心態操練：「十個包子理論」靈魂收割模擬器</h3>
+            <p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant); font-size:var(--label-size);">
+              如果一個人信主需要吃下十個包子才會飽，每一次忠心的見證與祝福都是神眼中不可或缺的累積。點擊任一階段，檢視對應的基督特使心態。
+            </p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="stepBaozi(-1)">退回前一步</button>
+            <button type="button" class="btn-primary" onclick="stepBaozi(1)">餵下下一個包子</button>
+          </div>
+        </div>
+
+        <div class="baozi-strip" role="group" aria-label="十個包子階段選擇器">
+          <button type="button" class="baozi-step-btn is-current" id="baozi-1" onclick="setBaozi(1)"><span>1</span><small>撒種</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-2" onclick="setBaozi(2)"><span>2</span><small>破冰</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-3" onclick="setBaozi(3)"><span>3</span><small>聽聞</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-4" onclick="setBaozi(4)"><span>4</span><small>思考</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-5" onclick="setBaozi(5)"><span>5</span><small>澆灌</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-6" onclick="setBaozi(6)"><span>6</span><small>觸動</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-7" onclick="setBaozi(7)"><span>7</span><small>預備</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-8" onclick="setBaozi(8)"><span>8</span><small>叩門</small></button>
+          <button type="button" class="baozi-step-btn" id="baozi-9" onclick="setBaozi(9)"><span>9</span><small>臨近</small></button>
+          <button type="button" class="baozi-step-btn is-harvest" id="baozi-10" onclick="setBaozi(10)"><span>10</span><small>飽足</small></button>
+        </div>
+
+        <div class="baozi-readout" id="baozi-readout" aria-live="polite">
+          <div style="font-weight:700; color:var(--primary);" id="baozi-stage-title">第 1 個包子：初次撒種與禮物祝福</div>
+          <div style="color:var(--on-surface);" id="baozi-stage-desc">
+            對方或許是第一次聽見耶穌的名字，當場婉拒了決志邀請。請記住：沒有第 1 個包子的開端，就不會有第 10 個包子的飽足。你已忠心完成了神託付的祝福。
+          </div>
+          <div style="font-size:var(--label-size); color:var(--tertiary); font-weight:600;" id="baozi-stage-principle">
+            心理素質：「不灰心、不比較、不靠結果定義自己」—— 有人撒種，有人澆灌，惟有神叫他生長。
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: Hong Kong Frontline Data Dashboard -->
+    <section id="dashboard" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 03 · HONG KONG FRONTLINE DASHBOARD</p>
+          <h2>香港前線實戰數據看板</h2>
+        </div>
+        <p class="section-intro">
+          自 2026 年 1 月起首十個月香港街頭實戰統計與跨區域里程碑對照，見證聖靈在商場、公園與社區公眾空間中親自預備人心。
+        </p>
+      </div>
+
+      <!-- 5 Requested Frontline Metrics -->
+      <div class="figure-grid-5">
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">市民接觸人數</div>
+            <p class="figure-value">655 人</p>
+          </div>
+          <div class="figure-delta">禮物開路接觸（100% 基準）</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">停步談道聆聽</div>
+            <p class="figure-value">411 人</p>
+          </div>
+          <div class="figure-delta-positive">接觸轉談道率 62.7%</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">現場祝福禱告</div>
+            <p class="figure-value">172 人</p>
+          </div>
+          <div class="figure-delta">含決志與未決志之代禱關懷</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">禱告決志信主</div>
+            <p class="figure-value">166 人</p>
+          </div>
+          <div class="figure-delta-positive">談道決志轉化率 40.4%</div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">黃金 48h 跟進</div>
+            <p class="figure-value">150 人</p>
+          </div>
+          <div class="figure-delta-positive">決志留存跟進率 90.4%</div>
+        </article>
+      </div>
+
+      <div class="dashboard-split">
+        <div class="chart-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h3 style="font-family:var(--font-headline); font-weight:700; margin:0; font-size:var(--subhead-size);" id="chart-heading">
+              香港前線實戰五項指標轉化分佈（人）
+            </h3>
+            <div class="btn-group" role="group" aria-label="數據圖表視角切換">
+              <button type="button" class="btn-tab" id="chart-btn-hk" aria-pressed="true" onclick="switchChartMode('hk')">香港前線 5 項指標</button>
+              <button type="button" class="btn-tab" id="chart-btn-compare" aria-pressed="false" onclick="switchChartMode('compare')">新蒲崗試辦 vs 香港十個月</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="frontlineChart"></canvas>
+          </div>
+          <p style="margin:var(--space-sm) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);" id="chart-footnote">
+            圖註：每 10 位願意收下禮物並接觸的市民中，約有 6.3 位願意停下聆聽完整「五分鐘福音」，聽道者中超過 4 成現場禱告決志；其中 90.4% 進入黃金 48 小時跟進。
+          </p>
+        </div>
+
+        <div class="leaf-card">
+          <h3>三地階段性事工成果對照表</h3>
+          <div class="table-scroll">
+            <table class="charter-table">
+              <thead>
+                <tr>
+                  <th>事工階段與場域</th>
+                  <th class="num">接觸</th>
+                  <th class="num">聽道</th>
+                  <th class="num">決志</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>美國灣區累積</strong><br>
+                    <span style="font-size:var(--label-size); color:var(--on-surface-variant);">2022.12–2026.08｜179+ 教會</span>
+                  </td>
+                  <td class="num">46,000+</td>
+                  <td class="num">—</td>
+                  <td class="num">2,400+</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>福臨新蒲崗嘉年華</strong><br>
+                    <span style="font-size:var(--label-size); color:var(--on-surface-variant);">2024.12.07｜30 位隊員出隊</span>
+                  </td>
+                  <td class="num">400+</td>
+                  <td class="num">100+</td>
+                  <td class="num">13</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>香港前線（十個月）</strong><br>
+                    <span style="font-size:var(--label-size); color:var(--on-surface-variant);">2026.01 起｜每月 2 個福音點</span>
+                  </td>
+                  <td class="num">655</td>
+                  <td class="num">411</td>
+                  <td class="num">166</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>香港禱告／跟進補充</td>
+                  <td class="num">172 禱告</td>
+                  <td class="num">62.7% 聽道</td>
+                  <td class="num">150 跟進</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            註：香港福音點亦由初期每月 1 個增設至每月 2 個，持續將福音種子撒播進社區深處。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 5-Minute Gospel Four Stations & Multilingual Playlist -->
+    <section id="gospel-5min" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 04 · THE 5-MINUTE GOSPEL & MULTILINGUAL PLAYLIST</p>
+          <h2>「五分鐘福音」救恩四站與多語言影音示範</h2>
+        </div>
+        <p class="section-intro">
+          設計原則為「簡單、直接、不跳步」，鼓勵隊員拿著小冊子與路人一同觀看並「照稿朗讀」，依靠聖靈大能而非個人話術。
+        </p>
+      </div>
+
+      <!-- Golden Opener & No Debate Cards -->
+      <div class="card-grid-2">
+        <article class="leaf-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>街頭接觸：黃金開場白</h3>
+            <span class="stamp-tag">送禮式接觸</span>
+          </div>
+          <div class="scripture-quote" style="font-size:var(--body-size);">
+            「我們來自附近的教會，今天來祝福這個社區，有一份免費禮物想送給你。」<br>
+            （對方接受禮物後，繼續真誠邀請：）<br>
+            「可以給我五分鐘，讓我分享另外一份更大的禮物嗎？」
+          </div>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            實戰要訣：主動幫忙提重物或微笑打招呼建立「窩心」印象；明確說出「五分鐘」，降低繁忙路人的時間壓迫感。
+          </p>
+        </article>
+
+        <article class="leaf-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3>實戰守則：不要爭辯（三原則）</h3>
+            <span class="stamp-tag stamp-tag-navy">不辯論・不情緒・不炫耀</span>
+          </div>
+          <div class="scripture-quote" style="font-size:var(--body-size);">
+            遇見無神論、科學或宗教比較提問時，溫和回應：<br>
+            「這是很好的問題。如果你願意，我可以先簡單分享福音，之後我們再交流。」
+          </div>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            對方的拒絕是針對福音信息本身而非個人；維持專注傳遞完整救恩四站，往往在聽完神的愛後，原本的疑問已不再成為攔阻。
+          </p>
+        </article>
+      </div>
+
+      <!-- Four Stations -->
+      <div class="stations-grid">
+        <article class="station-card" id="station-card-1">
+          <div class="station-step-label">第一站｜福音的起點</div>
+          <h3>神愛世人：預備愛的禮物</h3>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            福音先是一份愛的宣告而非指責。神渴望賜予人平安、喜樂與豐盛的生命，讓人先感受到自己是被愛的。
+          </p>
+          <blockquote class="scripture-quote">
+            「要知道，神愛世人，甚至把他的獨一愛子賜給他們，為要使一切信他的人不至滅亡，反得永生。」<br>— 約翰福音 3:16 環譯本
+          </blockquote>
+        </article>
+
+        <article class="station-card" id="station-card-2">
+          <div class="station-step-label">第二站｜靈魂的鴻溝</div>
+          <h3>人因罪與神隔絕</h3>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            罪帶來靈魂與神隔絕的空虛與破碎。現代人嘗試用金錢、科學、善行或哲學等「梯子」自救，都無法跨越鴻溝。
+          </p>
+          <blockquote class="scripture-quote">
+            「因為人人都犯了罪，虧缺著神的榮耀，」<br>— 羅馬書 3:23 環譯本
+          </blockquote>
+        </article>
+
+        <article class="station-card" id="station-card-3">
+          <div class="station-step-label">第三站｜唯一的橋樑</div>
+          <h3>耶穌是唯一的道路</h3>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            神主動伸出援手：基督照聖經所說為我們的罪死了、埋葬了、第三天復活，成為連接人與天父的唯一橋樑。
+          </p>
+          <blockquote class="scripture-quote">
+            「耶穌對他說：『我就是道路、真理、生命，如果不通過我，沒有人能到父這裡來。』」<br>— 約翰福音 14:6 環譯本
+          </blockquote>
+        </article>
+
+        <article class="station-card" id="station-card-4">
+          <div class="station-step-label">第四站｜生命的轉捩</div>
+          <h3>人必須親自回應</h3>
+          <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+            採「我讀一句，你讀一句」帶領決志禱告。禱告後必問兩個確認問題：「耶穌現在在哪裡？」及「日後有事你要尋求誰的幫助？」
+          </p>
+          <blockquote class="scripture-quote">
+            「但是一切接納他、信他名的人，他就賜給他們權利成為神的兒女。」<br>— 約翰福音 1:12 環譯本
+          </blockquote>
+        </article>
+      </div>
+
+      <!-- Practice Timer + Multilingual Playlist -->
+      <div class="practice-bar">
+        <div>
+          <div class="section-kicker" style="margin-bottom:var(--space-xs);">照稿朗讀節奏練習器</div>
+          <h3 style="font-family:var(--font-headline); font-weight:700; margin:0; font-size:var(--subhead-size);">五分鐘完整呈現計時器</h3>
+          <div class="timer-readout" id="gospel-timer-display">05:00</div>
+          <p style="margin:0 0 var(--space-md); font-size:var(--label-size); color:var(--on-surface-variant);" id="timer-stage-hint">
+            目前節奏建議：開場約 30 秒 → 每站約 1 分鐘 → 決志與確認約 30 秒。
+          </p>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">開始 5 分鐘計時</button>
+            <button type="button" class="btn-secondary" onclick="resetTimer()">重設 05:00</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <div class="section-kicker" style="margin-bottom:var(--space-xs);">HKTDGC YOUTUBE 多語言影音播放清單</div>
+              <h3 style="font-family:var(--font-headline); font-weight:700; margin:0; font-size:var(--subhead-size);">跨語言「五分鐘福音」示範指南</h3>
+            </div>
+            <button type="button" class="btn-secondary" onclick="copyTextValue('YouTube 頻道 @123LetsGo-HK｜五分鐘福音多語言播放清單', 'playlist-copy-msg')">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>複製播放清單頻道資訊</span>
+            </button>
+          </div>
+
+          <div class="btn-group" style="margin-bottom:var(--space-md);" role="group" aria-label="示範語言切換">
+            <button type="button" class="btn-tab" id="lang-btn-yue" aria-pressed="true" onclick="selectPlaylistLang('yue')">粵語示範（香港主力）</button>
+            <button type="button" class="btn-tab" id="lang-btn-cmn" aria-pressed="false" onclick="selectPlaylistLang('cmn')">普通話示範</button>
+            <button type="button" class="btn-tab" id="lang-btn-jpn" aria-pressed="false" onclick="selectPlaylistLang('jpn')">日語示範</button>
+          </div>
+
+          <div class="baozi-readout" id="lang-preview-box">
+            <div style="font-weight:700; color:var(--primary);" id="lang-preview-title">粵語示範｜香港社區與商場現場用語</div>
+            <div style="color:var(--on-surface);" id="lang-preview-script">
+              「你好呀！我哋係附近教會嘅義工，今日嚟祝福呢個社區，有份免費小禮物想送畀你。可唔可以畀五分鐘我，同你分享另一份更加大嘅生命禮物呀？」
+            </div>
+            <div style="font-size:var(--label-size); color:var(--on-surface-variant);" id="lang-preview-note">
+              影音索引：前往 YouTube 搜尋 @123LetsGo-HK「五分鐘福音」多語言影音播放清單（含粵語、普通話、日語等多語言真人朗讀示範）。
+            </div>
+          </div>
+          <div class="inline-status" id="playlist-copy-msg" aria-live="polite" style="margin-top:var(--space-xs);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 8-Step SOP for Gospel Spot Partner Churches -->
+    <section id="sop" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 05 · GOSPEL SPOT CHURCH SOP</p>
+          <h2>成為「福音點」合作教會：8 步驟標準作業流程（SOP）</h2>
+        </div>
+        <p class="section-intro">
+          天道福音中心（HKTDGC）誠邀全港地區堂會加入成為「福音點」主辦教會。透過標準化協作分工，有效活化社區福音氣候，並把決志新朋友就近引導回堂會落戶。
+        </p>
+      </div>
+
+      <div class="sop-controls">
+        <div class="btn-group" role="group" aria-label="按主責單位篩選 SOP 步驟">
+          <button type="button" class="btn-tab" id="sop-filter-all" aria-pressed="true" onclick="filterSop('all')">全部 8 步驟</button>
+          <button type="button" class="btn-tab" id="sop-filter-church" aria-pressed="false" onclick="filterSop('church')">合作堂會主責</button>
+          <button type="button" class="btn-tab" id="sop-filter-hktdgc" aria-pressed="false" onclick="filterSop('hktdgc')">HKTDGC 主責</button>
+          <button type="button" class="btn-tab" id="sop-filter-joint" aria-pressed="false" onclick="filterSop('joint')">雙方協作</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span style="font-size:var(--label-size); font-weight:600; color:var(--primary);" id="sop-progress-label">籌備進度：0 / 8 步驟</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="sop-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary" id="sop-reset-btn" onclick="resetSopChecklist(this)">重設進度</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="charter-table" id="sop-table">
+          <thead>
+            <tr>
+              <th style="width:56px;">確認</th>
+              <th style="width:210px;">SOP 步驟與項目</th>
+              <th style="width:190px;">主責單位與合作角色</th>
+              <th>具體執行內容與對接細節</th>
+            </tr>
+          </thead>
+          <tbody id="sop-tbody">
+            <tr data-owner="church" data-step="1">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 1 確定日期與時間">
+                  <input type="checkbox" class="sop-check" data-step-id="1" onchange="toggleSopStep(1, this.checked)">
+                </label>
+              </td>
+              <td><strong>1. 確定日期與時間</strong></td>
+              <td><span class="stamp-tag stamp-tag-navy">合作堂會 (Church)</span></td>
+              <td>堂會確認適合主辦街佈之日期與時段（建議配合每月第二個週六早晨）。</td>
+            </tr>
+            <tr data-owner="church" data-step="2">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 2 堂會同工團隊參與">
+                  <input type="checkbox" class="sop-check" data-step-id="2" onchange="toggleSopStep(2, this.checked)">
+                </label>
+              </td>
+              <td><strong>2. 堂會同工團隊參與</strong></td>
+              <td><span class="stamp-tag stamp-tag-navy">合作堂會 (Church)</span></td>
+              <td>安排 2–3 位同工／幹事團隊參與，當中必須包含至少 1 位傳道人／牧者帶領。</td>
+            </tr>
+            <tr data-owner="joint" data-step="3">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 3 安排堂會內部訓練">
+                  <input type="checkbox" class="sop-check" data-step-id="3" onchange="toggleSopStep(3, this.checked)">
+                </label>
+              </td>
+              <td><strong>3. 安排堂會內部訓練</strong></td>
+              <td><span class="stamp-tag">HKTDGC &amp; 合作堂會</span></td>
+              <td>於街佈前安排 1 次堂會內部專題培訓（選擇性，但強烈建議辦理以建立共識）。</td>
+            </tr>
+            <tr data-owner="hktdgc" data-step="4">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 4 宣傳與隊員招募">
+                  <input type="checkbox" class="sop-check" data-step-id="4" onchange="toggleSopStep(4, this.checked)">
+                </label>
+              </td>
+              <td><strong>4. 宣傳與隊員招募</strong></td>
+              <td><span class="stamp-tag stamp-tag-green">天道福音中心 (HKTDGC)</span></td>
+              <td>製作線上報名表（Google Form）及宣傳文宣，向跨教會網絡公開宣傳與招募隊員。</td>
+            </tr>
+            <tr data-owner="hktdgc" data-step="5">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 5 隊員配對與組隊">
+                  <input type="checkbox" class="sop-check" data-step-id="5" onchange="toggleSopStep(5, this.checked)">
+                </label>
+              </td>
+              <td><strong>5. 隊員配對與組隊</strong></td>
+              <td><span class="stamp-tag stamp-tag-green">天道福音中心 (HKTDGC)</span></td>
+              <td>負責將經驗豐富之資深隊員與新招募隊員進行「一帶一」配對，確保出隊品質。</td>
+            </tr>
+            <tr data-owner="joint" data-step="6">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 6 佈道後餐點安排">
+                  <input type="checkbox" class="sop-check" data-step-id="6" onchange="toggleSopStep(6, this.checked)">
+                </label>
+              </td>
+              <td><strong>6. 佈道後餐點安排</strong></td>
+              <td><span class="stamp-tag">合作堂會 / HKTDGC</span></td>
+              <td>安排佈道結束後的分享會午餐或茶點，促進跨教會肢體交誼與解報（De-brief）。</td>
+            </tr>
+            <tr data-owner="joint" data-step="7">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 7 福袋禮物包籌備">
+                  <input type="checkbox" class="sop-check" data-step-id="7" onchange="toggleSopStep(7, this.checked)">
+                </label>
+              </td>
+              <td><strong>7. 福袋禮物包籌備</strong></td>
+              <td><span class="stamp-tag">HKTDGC &amp; 合作堂會</span></td>
+              <td>共同籌備、包裝及提供街佈福袋禮物包（含五分鐘福音單張、福音禮品及聖經）。</td>
+            </tr>
+            <tr data-owner="joint" data-step="8">
+              <td>
+                <label class="sop-check-wrap" aria-label="完成步驟 8 跟進表收集與發放">
+                  <input type="checkbox" class="sop-check" data-step-id="8" onchange="toggleSopStep(8, this.checked)">
+                </label>
+              </td>
+              <td><strong>8. 跟進表收集與發放</strong></td>
+              <td><span class="stamp-tag">HKTDGC &amp; 合作堂會</span></td>
+              <td>共同發放、收集及整理街佈決志與關懷跟進表，啟動黃金 48 小時跟進。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Field Execution 3-Phase Summary -->
+      <div class="figure-grid-3">
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">出發前（Zoom 1 小時預備）</div>
+            <p style="font-family:var(--font-headline); font-weight:700; margin:var(--space-xs) 0;">屬靈尋求與兩人分組</p>
+            <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              敬拜禱告尋求聖靈充滿，為將接觸的靈魂代求；採「一男一女」或「全家出動」兩人一組（或三人一組含專責默禱守望）。
+            </p>
+          </div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">現場實戰（基督特使）</div>
+            <p style="font-family:var(--font-headline); font-weight:700; margin:var(--space-xs) 0;">主動微笑與禮物開路</p>
+            <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              領取識別 T-shirt／掛牌、福音單張、福袋與回應表；不坐等路人，主動協助與微笑問候，照稿朗讀五分鐘福音。
+            </p>
+          </div>
+        </article>
+        <article class="figure-card">
+          <div>
+            <div class="figure-label">結束後（黃金 48 小時）</div>
+            <p style="font-family:var(--font-headline); font-weight:700; margin:var(--space-xs) 0;">團隊解報與主日落戶</p>
+            <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              茶點聚會中進行 De-brief 見證與統計接觸／談道／決志人數；週六晚立即發出關懷訊息，約定週日接送參加主日崇拜。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: 4 Support Tiers & Contact -->
+    <section id="support" class="section-block reveal-item">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SECTION 06 · FOUR TIERS OF SUPPORT & CONTACT</p>
+          <h2>四大層次奉獻支持管道與事工聯繫</h2>
+        </div>
+        <p class="section-intro">
+          如同美國灣區事工見證肢體奉獻禮物及 3 間基金會鼎力支持，香港天道福音中心邀請個人、小組、教會與機構按著感動在不同層次同行。
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        <article class="tier-card is-selected" id="tier-card-1">
+          <div>
+            <span class="stamp-tag" style="margin-bottom:var(--space-sm);">第一層次</span>
+            <h3>禱告與靈魂守望</h3>
+            <p style="color:var(--on-surface-variant); font-size:var(--label-size); margin:var(--space-sm) 0 0;">
+              加入「五夫長」每日靈修與為靈魂代求行列，或在出隊前 Zoom 禱告會及街頭三人小組中擔任專責代禱守望者，支取聖靈大能。
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="selectSupportTier(1, true)">選擇此層次洽詢</button>
+        </article>
+
+        <article class="tier-card" id="tier-card-2">
+          <div>
+            <span class="stamp-tag" style="margin-bottom:var(--space-sm);">第二層次</span>
+            <h3>福音物資與福袋贊助</h3>
+            <p style="color:var(--on-surface-variant); font-size:var(--label-size); margin:var(--space-sm) 0 0;">
+              專款贊助前線「禮物式接觸」所需的福音福袋、精美小禮品、免費聖經及多語言《五分鐘福音》單張，成為打開街坊心門的開路祝福。
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="selectSupportTier(2, true)">選擇此層次洽詢</button>
+        </article>
+
+        <article class="tier-card" id="tier-card-3">
+          <div>
+            <span class="stamp-tag" style="margin-bottom:var(--space-sm);">第三層次</span>
+            <h3>教會「福音點」接待與膳食協作</h3>
+            <p style="color:var(--on-surface-variant); font-size:var(--label-size); margin:var(--space-sm) 0 0;">
+              合作堂會開放場地作解報中心、贊助佈道後茶點或午餐、差派 2–3 位同工帶領出隊，並承接黃金 48 小時跟進與六課初信栽培。
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="selectSupportTier(3, true)">選擇此層次洽詢</button>
+        </article>
+
+        <article class="tier-card" id="tier-card-4">
+          <div>
+            <span class="stamp-tag" style="margin-bottom:var(--space-sm);">第四層次</span>
+            <h3>HKTDGC 常費與基金會策略奉獻</h3>
+            <p style="color:var(--on-surface-variant); font-size:var(--label-size); margin:var(--space-sm) 0 0;">
+              支持香港天道福音中心常規運作、五夫長／十夫長培訓教材研發、跨教會平台行政統籌，以及 2027 年新教會夥伴擴展計畫。
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="selectSupportTier(4, true)">選擇此層次洽詢</button>
+        </article>
+      </div>
+
+      <!-- Inquiry Draft Builder -->
+      <article class="leaf-card">
+        <h3>奉獻支持與教會合作洽詢單產生器</h3>
+        <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+          填寫基本稱呼與支持意向後，系統將自動產生標準洽詢訊息，方便您直接貼上 WhatsApp（9242 3744）或電郵（ministry@tiendao.org.hk）與 HKTDGC 同工對接。
+        </p>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="inquiry-tier">支持／參與層次</label>
+            <select id="inquiry-tier" class="charter-select" onchange="syncTierFromSelect(this.value)">
+              <option value="1">第一層次：禱告與靈魂守望（個人／代禱隊員）</option>
+              <option value="2">第二層次：福音物資與福袋禮物包贊助</option>
+              <option value="3">第三層次：教會「福音點」主辦與接待協作</option>
+              <option value="4">第四層次：HKTDGC 常費／基金會策略奉獻</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inquiry-name">您的姓名或教會／機構名稱</label>
+            <input type="text" id="inquiry-name" class="charter-input" oninput="updateInquiryDraft()" value="">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inquiry-channel">偏好聯繫方式</label>
+            <select id="inquiry-channel" class="charter-select" onchange="updateInquiryDraft()">
+              <option value="whatsapp">WhatsApp（9242 3744）</option>
+              <option value="email">電子郵件（ministry@tiendao.org.hk）</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="copyInquiryDraft()">
+              <i data-lucide="clipboard" aria-hidden="true"></i>
+              <span>複製洽詢訊息草稿</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inquiry-preview">產生的聯繫訊息預覽（可自行編修）</label>
+          <textarea id="inquiry-preview" class="charter-textarea" rows="3"></textarea>
+        </div>
+        <div class="inline-status" id="inquiry-status-msg" aria-live="polite"></div>
+      </article>
+
+      <!-- Official Contact Cards -->
+      <div class="contact-grid">
+        <div class="contact-tile">
+          <div>
+            <div class="figure-label">電話及 WhatsApp 熱線</div>
+            <div class="contact-value">9242 3744</div>
+            <p style="margin:var(--space-xs) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              教會「福音點」申請、培訓邀約及奉獻查詢
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyTextValue('9242 3744', 'contact-copy-phone')">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>複製電話號碼</span>
+          </button>
+          <div class="inline-status" id="contact-copy-phone" aria-live="polite"></div>
+        </div>
+
+        <div class="contact-tile">
+          <div>
+            <div class="figure-label">電子郵件（HKTDGC 事工部）</div>
+            <div class="contact-value">ministry@tiendao.org.hk</div>
+            <p style="margin:var(--space-xs) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              索取合作指引、培訓簡報及奉獻行政聯絡
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyTextValue('ministry@tiendao.org.hk', 'contact-copy-email')">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <span>複製電郵地址</span>
+          </button>
+          <div class="inline-status" id="contact-copy-email" aria-live="polite"></div>
+        </div>
+
+        <div class="contact-tile">
+          <div>
+            <div class="figure-label">YouTube 官方頻道 ＆ 播放清單</div>
+            <div class="contact-value">@123LetsGo-HK</div>
+            <p style="margin:var(--space-xs) 0 0; font-size:var(--label-size); color:var(--on-surface-variant);">
+              搜尋頻道收看「五分鐘福音」粵語、普通話、日語多語言示範
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyTextValue('@123LetsGo-HK', 'contact-copy-yt')">
+            <i data-lucide="youtube" aria-hidden="true"></i>
+            <span>複製頻道識別名稱</span>
+          </button>
+          <div class="inline-status" id="contact-copy-yt" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="charter-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>香港天道福音中心（Hong Kong Tien Dao Gospel Centre / HKTDGC）× 123 Let’s Go 福音行動</strong><br>
+        <span>「現在，就讓我們帶著基督特使的身份，齊聲宣告：123，Let’s Go！」</span>
+      </div>
+      <div>
+        <span>資料依據：《「福音五分鐘」＋「陪談員」訓練培訓手冊：123 Let’s Go 福音行動》、香港前線十個月統計及廖金源牧師 2025 年 12 月 13 日事工文章。</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const STRATEGY_DATA = [
+      {
+        badge: `策略 01 · 裝備差遣`,
+        locus: `場域：堂會與個人生命`,
+        title: `激活信徒：人人皆祭司與基督特使`,
+        body: `突破後疫情時代內聚式聚會的慣性，喚醒信徒認識自己受託為「基督的特使」（Ambassador）與「福音精兵」的身份。透過系統化實戰培訓，協助弟兄姊妹克服膽怯與「口才不好」的迷思，從被動的聽道者轉化為主動的行道者。`,
+        practice: `1–2 小時異象與實戰培訓、兩人／家庭出隊演練`,
+        outcome: `重燃傳福音熱忱，跨越膽怯在人群中活出使命`,
+        activeNodes: [`ju`]
+      },
+      {
+        badge: `策略 02 · 靈命扎根`,
+        locus: `場域：五人靈修小組`,
+        title: `「五夫長」靈修訓練：每日與神同行`,
+        body: `佈道者若沒有穩定的靈修生活，就無法在商場禾場中支取屬靈能力。透過五人小組建立恆常讀經（《雅各書》1:22–23）、每天禱告與每天為靈魂代求的守望群體，讓信徒先看清自己在神面前的本相，再靠聖靈充滿出發。`,
+        practice: `五人同行小組、每日讀經禱告、出隊前集中代禱守望`,
+        outcome: `建立穩固的屬靈根基，倚靠聖靈大能而非個人話術`,
+        activeNodes: [`ju`]
+      },
+      {
+        badge: `策略 03 · 領袖培育`,
+        locus: `場域：研經與查經領袖`,
+        title: `「十夫長」查經訓練：掌握釋經真理`,
+        body: `善用天道書樓與福音中心豐富的研經及出版資源，裝備信徒掌握基礎釋經原則，不單能帶領初信者查考救恩真理（如《約翰福音》3:16、《羅馬書》3:23），更能成為服事教會與牧養新信徒的屬靈骨幹。`,
+        practice: `系統釋經原則操練、六課初信栽培與 EBS 帶領`,
+        outcome: `培育具真理深度的教會查經領袖，承接決志者落戶`,
+        activeNodes: [`ju`, `san`]
+      },
+      {
+        badge: `策略 04 · 前線收割`,
+        locus: `場域：日常社區與商場`,
+        title: `五分鐘福音收割行動：簡單直接不跳步`,
+        body: `配合香港緊湊的城市生活節奏，引導信徒在家庭、職場、午膳、通勤及商場外展中，以小禮物開路並照稿朗讀「五分鐘福音」四站內容，帶著「收割的心態」邀請人即時決志，並進入黃金 48 小時跟進。`,
+        practice: `禮物式接觸＋黃金開場白＋五分鐘四站照稿朗讀`,
+        outcome: `將日常與公共空間轉化為收割莊稼的屬靈禾場`,
+        activeNodes: [`shi`, `jing`]
+      },
+      {
+        badge: `策略 05 · 都市宣教`,
+        locus: `場域：生活圈與雅各井旁`,
+        title: `「市、井、聚、散」都市宣教循環`,
+        body: `「市井」指信徒日常棲身與未信者相遇的生活場域；「井」象徵耶穌在雅各井旁主動向撒瑪利亞婦人開啟生命對話的公共空間。結合本地／跨文化及「網絡＋AI」宣教，在「聚」培育生命，再「散」回社區見證，形成可持續倍增循環。`,
+        practice: `「聚」（中心與教會裝備）⇄「散」（市井生活與網絡宣教）`,
+        outcome: `打破堂會四面牆限制，建立倍增擴展的城市福音氣候`,
+        activeNodes: [`ju`, `san`, `shi`, `jing`]
+      }
+    ];
+
+    const BAOZI_STAGES = [
+      {
+        title: `第 1 個包子：初次撒種與禮物祝福`,
+        desc: `對方或許是第一次聽見耶穌的名字，當場婉拒了決志邀請。請記住：沒有第 1 個包子的開端，就不會有第 10 個包子的飽足。你已忠心完成了神託付的祝福。`,
+        principle: `心理素質：「不灰心、不比較、不靠結果定義自己」—— 有人撒種，有人澆灌，惟有神叫他生長。`
+      },
+      {
+        title: `第 2 個包子：破冰與降低防備心`,
+        desc: `一份精美福袋或街頭貼心的問候，讓曾對教會有刻板印象的路人感受到基督的溫暖與關懷，心中對福音的防線開始鬆動。`,
+        principle: `實戰意義：福音不是推銷宗教規條，而是先把神的愛帶入人群。`
+      },
+      {
+        title: `第 3 個包子：初次停步聽聞四站真理`,
+        desc: `雖然今天還沒有預備好禱告決志，但對方已第一次完整聽見「神愛世人」與「耶穌是唯一道路」的救恩邏輯。`,
+        principle: `特使身分：我們代表基督發出和好的邀請，話語的種子已落在心田。`
+      },
+      {
+        title: `第 4 個包子：釐清誤解與思考人生出口`,
+        desc: `對方或許曾以為靠金錢、科學或行善就能自救，透過你的溫和分享而不爭辯，他開始重新思考靈魂深處的渴望。`,
+        principle: `不要爭辯原則：守住聖靈工作的平靜氛圍，遠勝贏得邏輯辯論。`
+      },
+      {
+        title: `第 5 個包子：跨教會信徒的接力澆灌`,
+        desc: `也許幾個月前他在別區商場收過單張，今天在你的「福音點」再次遇見基督特使。你的出現正是聖靈安排的中繼澆灌。`,
+        principle: `不比較心態：不必羨慕他人收割第 10 個，你手中的第 5 個同樣關鍵。`
+      },
+      {
+        title: `第 6 個包子：生命困境中的柔化與觸動`,
+        desc: `當對方在工作焦慮或家庭重擔中聽見「凡接待他的就成為神兒女」，聖靈正在他心中持續動工。`,
+        principle: `代禱力量：同伴在旁默禱守望，是屬靈爭戰中最堅實的托住。`
+      },
+      {
+        title: `第 7 個包子：為聖靈預備好心田`,
+        desc: `許多現代人早已多次聽聞福音卻未信；每一次真誠的禱告祝福，都在推動他更靠近恩典的門檻。`,
+        principle: `收割心態（Harvest Mindset）：相信聖靈已在公共空間預備好人的心。`
+      },
+      {
+        title: `第 8 個包子：站在心門外的叩門時刻`,
+        desc: `對方開始主動詢問「教會在哪裡？」或「該怎麼禱告？」。救恩的邀請正等待著他個人的自由回應。`,
+        principle: `謙卑順服：神不需要完美口才的人，神使用願意開口且順服的人。`
+      },
+      {
+        title: `第 9 個包子：只差最後一步的臨門預備`,
+        desc: `一切神學認知與屬靈預備都已就緒，神正引領下一位「基督特使」在最適合的時刻向他發出決志邀請。`,
+        principle: `忠心託付：即便今天只走到第 9 個，你依然是神所喜悅的精兵。`
+      },
+      {
+        title: `第 10 個包子：靈魂飽足——現場禱告決志信主！`,
+        desc: `前面 1 至 9 個包子的累積在此刻成熟！對方願意「我讀一句，你讀一句」邀請耶穌進入心中，並立刻進入黃金 48 小時跟進與主日落戶。`,
+        principle: `榮耀歸神：收割的喜樂屬於全體曾為他撒種與澆灌的眾教會肢體，一個也不能少！`
+      }
+    ];
+
+    const PLAYLIST_SCRIPTS = {
+      yue: {
+        title: `粵語示範｜香港社區與商場現場用語`,
+        script: `「你好呀！我哋係附近教會嘅義工，今日嚟祝福呢個社區，有份免費小禮物想送畀你。可唔可以畀五分鐘我，同你分享另一份更加大嘅生命禮物呀？」`,
+        note: `影音索引：前往 YouTube 搜尋 @123LetsGo-HK「五分鐘福音」多語言影音播放清單（含粵語、普通話、日語等多語言真人朗讀示範）。`
+      },
+      cmn: {
+        title: `普通話示範｜跨區社群與港漂群體用語`,
+        script: `「您好！我們來自附近的教會，今天來祝福這個社區，有一份免費小禮物想送給您。可以給我五分鐘，讓我跟您分享另外一份更重要的生命禮物嗎？」`,
+        note: `影音索引：於 YouTube @123LetsGo-HK 播放清單選取「普通話示範」影片，練習誠懇、平穩、不跳步的照稿朗讀語調。`
+      },
+      jpn: {
+        title: `日語示範｜跨文化社區外展交流用語`,
+        script: `「こんにちは！私たちは近くの教会のボランティアです。無料のプレゼントをお渡ししています。5分間だけ、さらに大切な『いのちの贈り物』についてお話ししてもよろしいですか？」`,
+        note: `影音索引：於 YouTube @123LetsGo-HK 多語言清單收看日語示範，實踐「本地＋跨文化」都市宣教視野。`
+      }
+    };
+
+    const SUPPORT_TIERS = {
+      1: `第一層次（禱告與靈魂守望）`,
+      2: `第二層次（福音物資與福袋贊助）`,
+      3: `第三層次（教會「福音點」接待與膳食協作）`,
+      4: `第四層次（HKTDGC 常費與基金會策略奉獻）`
+    };
+
+    let appState = {
+      selectedStrategy: 0,
+      baoziStep: 1,
+      sopCompleted: [],
+      sopFilter: `all`,
+      selectedTier: 1,
+      donorName: ``,
+      preferredChannel: `whatsapp`
+    };
+
+    let frontlineChartInstance = null;
+    let currentChartMode = `hk`;
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    function selectStrategy(index) {
+      const data = STRATEGY_DATA[index];
+      if (!data) return;
+      appState.selectedStrategy = index;
+
+      for (let i = 0; i < STRATEGY_DATA.length; i++) {
+        const btn = document.getElementById(`strat-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-selected`, i === index ? `true` : `false`);
+      }
+
+      const badge = document.getElementById(`strat-badge`);
+      const locus = document.getElementById(`strat-locus`);
+      const title = document.getElementById(`strat-detail-title`);
+      const body = document.getElementById(`strat-detail-body`);
+      const practice = document.getElementById(`strat-practice`);
+      const outcome = document.getElementById(`strat-outcome`);
+
+      if (badge) badge.textContent = data.badge;
+      if (locus) locus.textContent = data.locus;
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+      if (practice) practice.textContent = data.practice;
+      if (outcome) outcome.textContent = data.outcome;
+
+      const allNodes = [`ju`, `san`, `shi`, `jing`];
+      const primaryColor = getCssToken(`--primary`);
+      const onPrimary = getCssToken(`--on-primary`);
+      const surfaceLow = getCssToken(`--surface-container-low`);
+      const outlineColor = getCssToken(`--outline`);
+      const brassOnNavy = getCssToken(`--brass-on-navy`);
+      const variantInk = getCssToken(`--on-surface-variant`);
+
+      allNodes.forEach(function (nodeId) {
+        const rect = document.getElementById(`node-${nodeId}`);
+        if (!rect) return;
+        const parentSvg = rect.ownerSVGElement;
+        const isActive = data.activeNodes.indexOf(nodeId) !== -1;
+        rect.setAttribute(`fill`, isActive ? primaryColor : surfaceLow);
+        rect.setAttribute(`stroke`, isActive ? primaryColor : outlineColor);
+
+        if (parentSvg) {
+          const texts = parentSvg.querySelectorAll(`text`);
+          const rectX = parseFloat(rect.getAttribute(`x`));
+          const rectY = parseFloat(rect.getAttribute(`y`));
+          texts.forEach(function (t) {
+            const tx = parseFloat(t.getAttribute(`x`));
+            const ty = parseFloat(t.getAttribute(`y`));
+            if (tx >= rectX && tx <= rectX + 136 && ty >= rectY && ty <= rectY + 48) {
+              const isSub = ty - rectY > 28;
+              if (isActive) {
+                t.setAttribute(`fill`, isSub ? brassOnNavy : onPrimary);
+              } else {
+                t.setAttribute(`fill`, isSub ? variantInk : primaryColor);
+              }
+            }
+          });
+        }
+      });
+
+      persistState();
+    }
+
+    function setBaozi(step) {
+      const clamped = Math.max(1, Math.min(10, step));
+      appState.baoziStep = clamped;
+
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.getElementById(`baozi-${i}`);
+        if (!btn) continue;
+        btn.classList.remove(`is-eaten`, `is-current`);
+        if (i < clamped) {
+          btn.classList.add(`is-eaten`);
+        } else if (i === clamped) {
+          btn.classList.add(`is-current`);
+        }
+      }
+
+      const info = BAOZI_STAGES[clamped - 1];
+      const titleEl = document.getElementById(`baozi-stage-title`);
+      const descEl = document.getElementById(`baozi-stage-desc`);
+      const prinEl = document.getElementById(`baozi-stage-principle`);
+      if (info && titleEl && descEl && prinEl) {
+        titleEl.textContent = info.title;
+        descEl.textContent = info.desc;
+        prinEl.textContent = info.principle;
+      }
+
+      persistState();
+    }
+
+    function stepBaozi(delta) {
+      setBaozi(appState.baoziStep + delta);
+    }
+
+    function renderFrontlineChart(mode) {
+      const canvas = document.getElementById(`frontlineChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const navy = getCssToken(`--data-1`);
+      const brass = getCssToken(`--data-2`);
+      const green = getCssToken(`--data-3`);
+      const slate = getCssToken(`--data-4`);
+      const context = getCssToken(`--data-context`);
+      const hairline = getCssToken(`--outline-variant`);
+      const ink = getCssToken(`--on-surface`);
+      const muted = getCssToken(`--on-surface-variant`);
+
+      if (frontlineChartInstance) {
+        frontlineChartInstance.destroy();
+      }
+
+      const headingEl = document.getElementById(`chart-heading`);
+      const footnoteEl = document.getElementById(`chart-footnote`);
+
+      if (mode === `hk`) {
+        if (headingEl) headingEl.textContent = `香港前線實戰五項指標轉化分佈（人）`;
+        if (footnoteEl) footnoteEl.textContent = `圖註：每 10 位願意收下禮物並接觸的市民中，約有 6.3 位願意停下聆聽完整「五分鐘福音」，聽道者中超過 4 成現場禱告決志；其中 90.4% 進入黃金 48 小時跟進。`;
+
+        frontlineChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`接觸人數`, `談道聆聽`, `祝福禱告`, `現場決志`, `黃金48h跟進`],
+            datasets: [{
+              label: `香港首十個月實戰人數`,
+              data: [655, 411, 172, 166, 150],
+              backgroundColor: [navy, slate, brass, green, green],
+              borderRadius: 2,
+              barPercentage: 0.62
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    const pct = ((ctx.raw / 655) * 100).toFixed(1);
+                    return ` ${ctx.raw} 人（佔總接觸 ${pct}%）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                suggestedMax: 720,
+                grid: { color: hairline },
+                ticks: { color: muted, font: { size: 12 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { size: 12, weight: `600` } }
+              }
+            }
+          }
+        });
+      } else {
+        if (headingEl) headingEl.textContent = `2024 新蒲崗試辦 vs 2026 香港前線外展對比（人）`;
+        if (footnoteEl) footnoteEl.textContent = `圖註：從 2024 年 12 月單場聖誕嘉年華試辦起步，至 2026 年設立每月兩個「福音點」常態化推動，聽道與決志成果顯著倍增。`;
+
+        frontlineChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`市民接觸`, `停步聽道`, `現場決志`],
+            datasets: [
+              {
+                label: `2024.12 新蒲崗嘉年華（單場試辦）`,
+                data: [400, 100, 13],
+                backgroundColor: context,
+                borderRadius: 2
+              },
+              {
+                label: `2026.01 起香港前線（十個月累積）`,
+                data: [655, 411, 166],
+                backgroundColor: navy,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: { color: ink, boxWidth: 14, font: { size: 12 } }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                suggestedMax: 720,
+                grid: { color: hairline },
+                ticks: { color: muted, font: { size: 12 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { size: 12, weight: `600` } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function switchChartMode(mode) {
+      currentChartMode = mode;
+      const btnHk = document.getElementById(`chart-btn-hk`);
+      const btnCmp = document.getElementById(`chart-btn-compare`);
+      if (btnHk) btnHk.setAttribute(`aria-pressed`, mode === `hk` ? `true` : `false`);
+      if (btnCmp) btnCmp.setAttribute(`aria-pressed`, mode === `compare` ? `true` : `false`);
+      renderFrontlineChart(mode);
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function updateTimerUi() {
+      const disp = document.getElementById(`gospel-timer-display`);
+      const hint = document.getElementById(`timer-stage-hint`);
+      if (disp) disp.textContent = formatTimer(timerSeconds);
+
+      let activeStation = 1;
+      let hintText = `目前節奏建議：開場約 30 秒 → 每站約 1 分鐘 → 決志與確認約 30 秒。`;
+      if (timerSeconds > 240) {
+        activeStation = 1;
+        hintText = `建議進度（00:00–01:00）：黃金開場白 ＋ 第一站「神愛世人（約 3:16）」`;
+      } else if (timerSeconds > 165) {
+        activeStation = 2;
+        hintText = `建議進度（01:00–02:15）：第二站「人因罪與神隔絕（羅 3:23）」`;
+      } else if (timerSeconds > 90) {
+        activeStation = 3;
+        hintText = `建議進度（02:15–03:30）：第三站「耶穌是唯一橋樑（約 14:6）」`;
+      } else if (timerSeconds > 0) {
+        activeStation = 4;
+        hintText = `建議進度（03:30–05:00）：第四站「親自回應（約 1:12）」＋ 決志禱告與確認問題`;
+      } else {
+        activeStation = 4;
+        hintText = `5 分鐘練習完成！別忘了禱告後詢問：「耶穌現在在哪裡？」並留下聯絡方式。`;
+      }
+
+      if (hint) hint.textContent = hintText;
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`station-card-${i}`);
+        if (card) {
+          if (timerInterval && i === activeStation) {
+            card.classList.add(`is-active`);
+          } else {
+            card.classList.remove(`is-active`);
+          }
+        }
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = `繼續計時`;
+        updateTimerUi();
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 300;
+      if (btn) btn.textContent = `暫停計時`;
+      updateTimerUi();
+      timerInterval = setInterval(function () {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          updateTimerUi();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (btn) btn.textContent = `重新開始 5 分鐘`;
+          updateTimerUi();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 300;
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (btn) btn.textContent = `開始 5 分鐘計時`;
+      updateTimerUi();
+    }
+
+    function selectPlaylistLang(langKey) {
+      const data = PLAYLIST_SCRIPTS[langKey];
+      if (!data) return;
+      [`yue`, `cmn`, `jpn`].forEach(function (k) {
+        const b = document.getElementById(`lang-btn-${k}`);
+        if (b) b.setAttribute(`aria-pressed`, k === langKey ? `true` : `false`);
+      });
+      const titleEl = document.getElementById(`lang-preview-title`);
+      const scriptEl = document.getElementById(`lang-preview-script`);
+      const noteEl = document.getElementById(`lang-preview-note`);
+      if (titleEl) titleEl.textContent = data.title;
+      if (scriptEl) scriptEl.textContent = data.script;
+      if (noteEl) noteEl.textContent = data.note;
+    }
+
+    function updateSopProgressUi() {
+      const total = 8;
+      const count = appState.sopCompleted.length;
+      const label = document.getElementById(`sop-progress-label`);
+      const fill = document.getElementById(`sop-progress-fill`);
+      if (label) label.textContent = `籌備進度：${count} / ${total} 步驟`;
+      if (fill) fill.style.width = `${(count / total) * 100}%`;
+
+      for (let i = 1; i <= 8; i++) {
+        const done = appState.sopCompleted.indexOf(i) !== -1;
+        const cb = document.querySelector(`.sop-check[data-step-id="${i}"]`);
+        const row = document.querySelector(`#sop-tbody tr[data-step="${i}"]`);
+        if (cb) cb.checked = done;
+        if (row) row.classList.toggle(`is-done`, done);
+      }
+    }
+
+    function toggleSopStep(stepId, checked) {
+      const idx = appState.sopCompleted.indexOf(stepId);
+      if (checked && idx === -1) {
+        appState.sopCompleted.push(stepId);
+      } else if (!checked && idx !== -1) {
+        appState.sopCompleted.splice(idx, 1);
+      }
+      updateSopProgressUi();
+      persistState();
+    }
+
+    function filterSop(ownerKey) {
+      appState.sopFilter = ownerKey;
+      [`all`, `church`, `hktdgc`, `joint`].forEach(function (k) {
+        const btn = document.getElementById(`sop-filter-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === ownerKey ? `true` : `false`);
+      });
+
+      const rows = document.querySelectorAll(`#sop-tbody tr`);
+      rows.forEach(function (row) {
+        const owner = row.getAttribute(`data-owner`);
+        row.style.display = (ownerKey === `all` || owner === ownerKey) ? `` : `none`;
+      });
+      persistState();
+    }
+
+    function resetSopChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設進度`;
+      appState.sopCompleted = [];
+      updateSopProgressUi();
+      persistState();
+    }
+
+    function updateInquiryDraft() {
+      const tierSelect = document.getElementById(`inquiry-tier`);
+      const nameInput = document.getElementById(`inquiry-name`);
+      const chanSelect = document.getElementById(`inquiry-channel`);
+      const previewEl = document.getElementById(`inquiry-preview`);
+
+      const tierId = tierSelect ? parseInt(tierSelect.value, 10) : appState.selectedTier;
+      const sender = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : `（請填寫姓名／教會名稱）`;
+      const channel = chanSelect ? chanSelect.value : `whatsapp`;
+
+      appState.selectedTier = tierId;
+      appState.donorName = nameInput ? nameInput.value : ``;
+      appState.preferredChannel = channel;
+
+      const tierLabel = SUPPORT_TIERS[tierId] || SUPPORT_TIERS[1];
+      const targetInfo = channel === `whatsapp` ? `WhatsApp 9242 3744` : `電郵 ministry@tiendao.org.hk`;
+      if (previewEl) {
+        previewEl.value = `香港天道福音中心（HKTDGC）同工平安：我是 ${sender}，盼望進一步了解並參與「123 Let’s Go 福音行動」之【${tierLabel}】。請問如何與貴中心對接後續安排？敬請透過 ${targetInfo} 回覆，謝謝！`;
+      }
+      persistState();
+    }
+
+    function selectSupportTier(tierId, shouldFocus) {
+      appState.selectedTier = tierId;
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`tier-card-${i}`);
+        if (card) card.classList.toggle(`is-selected`, i === tierId);
+      }
+      const tierSelect = document.getElementById(`inquiry-tier`);
+      if (tierSelect) tierSelect.value = String(tierId);
+      updateInquiryDraft();
+      if (shouldFocus) {
+        const previewEl = document.getElementById(`inquiry-preview`);
+        if (previewEl) previewEl.focus();
+      }
+    }
+
+    function syncTierFromSelect(val) {
+      const tierId = parseInt(val, 10) || 1;
+      selectSupportTier(tierId, false);
+    }
+
+    function copyTextValue(text, statusElementId) {
+      const statusEl = document.getElementById(statusElementId);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (statusEl) statusEl.textContent = `已複製：${text}`;
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = `請手動複製：${text}`;
+        });
+      } else {
+        if (statusEl) statusEl.textContent = `請手動複製：${text}`;
+      }
+    }
+
+    function copyInquiryDraft() {
+      const previewEl = document.getElementById(`inquiry-preview`);
+      if (!previewEl) return;
+      copyTextValue(previewEl.value, `inquiry-status-msg`);
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedStrategy === `number`) appState.selectedStrategy = saved.selectedStrategy;
+            if (typeof saved.baoziStep === `number`) appState.baoziStep = saved.baoziStep;
+            if (Array.isArray(saved.sopCompleted)) appState.sopCompleted = saved.sopCompleted;
+            if (typeof saved.sopFilter === `string`) appState.sopFilter = saved.sopFilter;
+            if (typeof saved.selectedTier === `number`) appState.selectedTier = saved.selectedTier;
+            if (typeof saved.donorName === `string`) appState.donorName = saved.donorName;
+            if (typeof saved.preferredChannel === `string`) appState.preferredChannel = saved.preferredChannel;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const nameInput = document.getElementById(`inquiry-name`);
+      const chanSelect = document.getElementById(`inquiry-channel`);
+      if (nameInput) nameInput.value = appState.donorName;
+      if (chanSelect) chanSelect.value = appState.preferredChannel;
+
+      selectStrategy(appState.selectedStrategy);
+      setBaozi(appState.baoziStep);
+      updateSopProgressUi();
+      filterSop(appState.sopFilter);
+      selectSupportTier(appState.selectedTier, false);
+      renderFrontlineChart(currentChartMode);
+      updateTimerUi();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
