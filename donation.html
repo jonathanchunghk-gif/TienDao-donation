@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天道書樓｜七千位忠心同行者・奉獻支持與認捐承諾</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --alipay: #0284c7;
+      --alipay-soft: #f0f9ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--primary); }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+      text-decoration: none;
+    }
+
+    .logo-tdph,
+    .logo-tdgc {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .hero {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .hero-box {
+      background: linear-gradient(125deg, #7f1d1d 0%, #b91c1c 60%, #dc2626 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2.1rem;
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.16);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef2f2;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-box h1 {
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-box p {
+      color: #fee2e2;
+      font-size: 0.98rem;
+      margin-bottom: 0.85rem;
+      max-width: 840px;
+    }
+
+    .goal-grid {
+      margin-top: 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .goal-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .goal-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .goal-logo-badge {
+      background: #fff;
+      padding: 0.2rem 0.45rem;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .goal-logo-badge img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .goal-card strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .goal-card span {
+      font-size: 0.85rem;
+      color: #fecaca;
+    }
+
+    .main {
+      max-width: 1140px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .method-item {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .method-item:first-of-type {
+      border-top: none;
+      padding-top: 0.25rem;
+    }
+
+    .method-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .method-detail {
+      font-size: 0.92rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .copy-row {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .copy-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .copy-btn.copied {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .cc-panel {
+      margin-top: 0.65rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .cc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cc-brands {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .cc-full { grid-column: 1 / -1; }
+
+    .mini-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.22rem;
+    }
+
+    .mini-field input,
+    .mini-field select {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .cc-action-btn {
+      margin-top: 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cc-action-btn:hover { background: var(--primary-dark); }
+
+    .alipay-panel {
+      margin-top: 0.65rem;
+      background: var(--alipay-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .qr-mock {
+      width: 150px;
+      height: 150px;
+      background: #fff;
+      border: 2px solid #0284c7;
+      border-radius: 10px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-pattern {
+      width: 88px;
+      height: 88px;
+      background-image:
+        linear-gradient(45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0f172a 75%),
+        linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-radius: 6px;
+    }
+
+    .qr-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .steps-ol {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .steps-ol li { margin-bottom: 0.3rem; }
+
+    .demo-note {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .demo-feedback {
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      display: none;
+    }
+
+    .demo-feedback.show { display: block; }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      margin-top: 0.75rem;
+    }
+
+    .notice-box h3 {
+      font-size: 1.02rem;
+      color: #92400e;
+      margin-bottom: 0.5rem;
+    }
+
+    .notice-list {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .notice-list li { margin-bottom: 0.55rem; }
+
+    .tax-badge {
+      margin-top: 0.85rem;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .tier-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .tier-btn {
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tier-btn:hover,
+    .tier-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tier-amt {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .tier-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.1rem;
+    }
+
+    .tier-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .form-group { margin-bottom: 0.9rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--primary-dark); }
+
+    .pledge-summary {
+      margin-top: 1rem;
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .pledge-summary.show { display: block; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-box {
+      background: #fff;
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-logo-box img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+      .alipay-panel { grid-template-columns: 1fr; justify-items: center; }
+      .hero-box h1 { font-size: 1.55rem; }
+      .logo-tdph, .logo-tdgc { height: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <a class="logo-link" href="#vision" aria-label="天道書樓 Tien Dao Publishing House">
+          <img
+            src="TDPH logo-174x45.png"
+            alt="天道書樓 Tien Dao Publishing House"
+            class="logo-tdph"
+          />
+        </a>
+        <span class="logo-divider" aria-hidden="true"></span>
+        <a class="logo-link" href="#vision" aria-label="香港天道福音中心">
+          <img
+            src="Tiendao TDGC logo.png"
+            alt="香港天道福音中心"
+            class="logo-tdgc"
+          />
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#vision">七千位同行者</a>
+        <a href="#methods">奉獻方法</a>
+        <a href="#delivery">憑證傳交與稅務</a>
+        <a href="#pledge">奉獻承諾表</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="vision" class="hero">
+    <div class="hero-box">
+      <span class="eyebrow">列王紀上 19:18・七千位忠心同行者募款行動</span>
+      <h1>與 7,000 位忠心同行者站在一起：守住文字裝備，拓展城市福音</h1>
+      <p>
+        在以利亞的日子，上帝保留了七千位未曾向巴力屈膝的忠心見證人。今天，天道書樓面對每年約 <strong>HK$4,000,000</strong> 營運支出與約 <strong>HK$1,000,000</strong> 年度利潤的落差，誠邀 <strong>7,000 位基督徒</strong>同心擺上，讓造就生命的出版事工穩健延續，並在市區建立「香港天道福音中心」，走進城市展開福音對話。
+      </p>
+      <div class="goal-grid">
+        <div class="goal-card">
+          <div class="goal-card-head">
+            <span class="goal-logo-badge">
+              <img src="TDPH logo-174x45.png" alt="天道書樓標誌" />
+            </span>
+            <strong>HK$1.5M – HK$2.0M</strong>
+          </div>
+          <span>營運可持續基金：支持聖經、神學、靈修與牧養出版</span>
+        </div>
+        <div class="goal-card">
+          <div class="goal-card-head">
+            <span class="goal-logo-badge">
+              <img src="Tiendao TDGC logo.png" alt="香港天道福音中心標誌" />
+            </span>
+            <strong>HK$0.5M</strong>
+          </div>
+          <span>香港天道福音中心拓展基金：推動城市佈道與信仰探索</span>
+        </div>
+        <div class="goal-card">
+          <div class="goal-card-head">
+            <strong>7,000 位同行者</strong>
+          </div>
+          <span>每人平均約 HK$300 或按感動隨量擺上，聚沙成塔</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="stack">
+      <section id="methods" class="card">
+        <h2>奉獻方法</h2>
+        <p class="card-sub">點擊「複製」按鈕即可快速複製銀行戶口、FPS 號碼或帳戶名稱。</p>
+
+        <div class="method-item">
+          <div class="method-title">1. 網上轉帳／ATM轉帳／直接存入戶口</div>
+          <div class="method-detail">東亞銀行：015-244-10-400187-2 ／ 恒生銀行：024-292-041373-003
+（使用恒生／匯豐自動櫃員機入帳，無須輸入 024）</div>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="015-244-10-400187-2" data-label="東亞銀行戶口">複製東亞戶口</button>
+            <button type="button" class="copy-btn" data-copy="024-292-041373-003" data-label="恒生銀行戶口">複製恒生戶口</button>
+            <button type="button" class="copy-btn" data-copy="292-041373-003" data-label="恒生／匯豐 ATM 戶口（無須024）">複製 ATM 戶口（無024）</button>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-title">2. 自動轉帳</div>
+          <div class="method-detail">自行於網上銀行辦理／下載直接付款授權書（<a href="http://www.tiendao.org.hk/store/donation_form.pdf" target="_blank" rel="noopener noreferrer">http://www.tiendao.org.hk/store/donation_form.pdf</a>）填寫</div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-title">3. 轉數快（FPS）</div>
+          <div class="method-detail">本書樓收款電話號碼：5345-2572
+賬戶：“Tien Dao Publishing House Ltd.”</div>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="5345-2572" data-label="FPS 收款電話">複製 FPS 號碼</button>
+            <button type="button" class="copy-btn" data-copy="Tien Dao Publishing House Ltd." data-label="FPS 賬戶名稱">複製賬戶名稱</button>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-title">4. 郵寄支票</div>
+          <div class="method-detail">抬頭請寫「天道書樓有限公司」或 “Tien Dao Publishing House Ltd.”</div>
+          <div class="copy-row">
+            <button type="button" class="copy-btn" data-copy="天道書樓有限公司" data-label="支票抬頭（中文）">複製中文抬頭</button>
+            <button type="button" class="copy-btn" data-copy="Tien Dao Publishing House Ltd." data-label="支票抬頭（英文）">複製英文抬頭</button>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-title">5. 以信用卡捐款</div>
+          <div class="method-detail">操作說明：選擇信用卡類別並填寫卡片資料，核對右側承諾金額後提交；正式上線時將由合規支付閘道（PCI-DSS）處理交易。</div>
+
+          <div class="cc-panel">
+            <div class="cc-top-row">
+              <strong style="font-size:0.9rem;">信用卡付款示意（金額：HK$<span id="ccAmountDisplay">300</span>）</strong>
+              <div class="cc-brands">
+                <span class="brand-chip">VISA</span>
+                <span class="brand-chip">Mastercard</span>
+                <span class="brand-chip">銀聯 UnionPay</span>
+              </div>
+            </div>
+
+            <div class="cc-grid">
+              <div class="mini-field">
+                <label for="ccType">信用卡類別</label>
+                <select id="ccType">
+                  <option value="Visa">Visa</option>
+                  <option value="Mastercard">Mastercard</option>
+                  <option value="銀聯 UnionPay">銀聯 UnionPay</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <label for="ccHolder">持卡人姓名</label>
+                <input id="ccHolder" type="text" placeholder="CHAN TAI MAN" />
+              </div>
+              <div class="mini-field cc-full">
+                <label for="ccNumber">信用卡號碼（示意輸入）</label>
+                <input id="ccNumber" type="text" inputmode="numeric" placeholder="4242 •••• •••• 4242" maxlength="19" />
+              </div>
+              <div class="mini-field">
+                <label for="ccExpiry">有效期限（MM/YY）</label>
+                <input id="ccExpiry" type="text" inputmode="numeric" placeholder="12/28" maxlength="5" />
+              </div>
+              <div class="mini-field">
+                <label for="ccCvv">安全碼（CVV）</label>
+                <input id="ccCvv" type="password" inputmode="numeric" placeholder="•••" maxlength="4" />
+              </div>
+            </div>
+
+            <button type="button" class="cc-action-btn" id="ccDemoBtn">測試信用卡付款示意</button>
+            <div id="ccFeedback" class="demo-feedback"></div>
+            <p class="demo-note">※ 此為介面示意：正式環境請串接官方金流頁面，切勿在未經加密金流驗證的原型頁輸入真實敏感卡號。</p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-title">6. 以支付寶捐款</div>
+          <div class="method-detail">操作說明：打開手機「支付寶 Alipay」掃描左側收款二維碼，輸入奉獻金額（目前選定：<strong>HK$<span id="alipayAmountDisplay">300</span></strong>）並確認收款戶名為「天道書樓有限公司／Tien Dao Publishing House Ltd.」；完成後請截圖傳交方姊妹以便跟進收據。</div>
+
+          <div class="alipay-panel">
+            <div class="qr-mock" aria-label="支付寶收款二維碼示意">
+              <span style="font-size:0.75rem; font-weight:700; color:#0284c7;">Alipay 支付寶示意</span>
+              <div class="qr-pattern"></div>
+              <span class="qr-caption">Tien Dao Publishing</span>
+            </div>
+            <div>
+              <ol class="steps-ol">
+                <li>開啟手機 <strong>支付寶</strong> App，點選右上角「掃一掃」。</li>
+                <li>對準左側天道書樓收款 QR 碼（正式上線時替換為官方收款碼）。</li>
+                <li>輸入奉獻金額 <strong>HK$<span id="alipayStepAmt">300</span></strong>，備註可填寫奉獻者姓名及「七千同行者」。</li>
+                <li>完成付款後，將支付成功截圖透過 WhatsApp <strong>(852) 5345 2572</strong> 或電郵 <strong>emily@tiendao.org.hk</strong> 傳送予方姊妹。</li>
+              </ol>
+              <button type="button" class="cc-action-btn" style="background:#0284c7;" id="alipayDemoBtn">顯示支付寶付款核對提示</button>
+              <div id="alipayFeedback" class="demo-feedback"></div>
+              <p class="demo-note">※ 此為二維碼與操作步驟示意：正式啟用前請放上天道書樓已核實之支付寶收款 QR 碼。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="delivery" class="card">
+        <h2>注意：回應表、入帳收據／捐款憑證、支票的傳交方法</h2>
+        <div class="notice-box">
+          <h3>傳交途徑</h3>
+          <ol class="notice-list">
+            <li>
+              <strong>以 WhatsApp 傳送：</strong>(852) 5345 2572 方姊妹收
+              <div class="copy-row">
+                <button type="button" class="copy-btn" data-copy="53452572" data-label="方姊妹 WhatsApp 號碼">複製 WhatsApp 號碼</button>
+              </div>
+            </li>
+            <li>
+              <strong>以電郵傳送：</strong><a href="mailto:emily@tiendao.org.hk">emily@tiendao.org.hk</a> 方姊妹收
+              <div class="copy-row">
+                <button type="button" class="copy-btn" data-copy="emily@tiendao.org.hk" data-label="方姊妹電郵">複製方姊妹電郵</button>
+              </div>
+            </li>
+            <li>
+              <strong>郵寄支票：</strong>香港九龍新蒲崗雙喜街9號匯達商業中心22樓天道書樓會計部葉姊妹收
+              <div class="copy-row">
+                <button type="button" class="copy-btn" data-copy="香港九龍新蒲崗雙喜街9號匯達商業中心22樓天道書樓會計部葉姊妹收" data-label="郵寄支票地址">複製郵寄地址</button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tax-badge">
+          ★ 根據香港稅務條例，凡奉獻 HK$100 或以上可憑收據獲扣減稅項。
+        </div>
+
+        <p style="margin-top: 0.9rem; font-size: 0.92rem; color: var(--muted);">
+          查詢電話：<strong>2362 3903</strong> ／ 電郵：<a href="mailto:donation@tiendao.org.hk">donation@tiendao.org.hk</a>
+        </p>
+      </section>
+    </div>
+
+    <aside id="pledge" class="card">
+      <h2>奉獻認捐承諾表（Pledge）</h2>
+      <p class="card-sub">選擇建議奉獻級別或自訂金額，金額會同步顯示於信用卡與支付寶示意區。</p>
+
+      <div class="tier-list" id="tierList">
+        <button type="button" class="tier-btn active" data-amount="300" data-freq="單次奉獻">
+          <div class="tier-amt">HK$300</div>
+          <div class="tier-name">同心同行者</div>
+          <div class="tier-desc">7,000 位同行者平均基準，守住出版與裝備</div>
+        </button>
+        <button type="button" class="tier-btn" data-amount="1000" data-freq="單次奉獻">
+          <div class="tier-amt">HK$1,000</div>
+          <div class="tier-name">裝備守護者</div>
+          <div class="tier-desc">支持聖經註釋、神學與靈修書目編印</div>
+        </button>
+        <button type="button" class="tier-btn" data-amount="3000" data-freq="單次奉獻">
+          <div class="tier-amt">HK$3,000</div>
+          <div class="tier-name">城市播種者</div>
+          <div class="tier-desc">推動香港天道福音中心城市佈道空間</div>
+        </button>
+        <button type="button" class="tier-btn" data-amount="300" data-freq="每月定期">
+          <div class="tier-amt">每月 HK$300</div>
+          <div class="tier-name">忠心同行者月捐</div>
+          <div class="tier-desc">全年累積 HK$3,600，穩健支持營運與福音中心</div>
+        </button>
+      </div>
+
+      <form id="pledgeForm">
+        <div class="form-group">
+          <label for="donorName">奉獻者姓名（收據抬頭）*</label>
+          <input id="donorName" type="text" required placeholder="請輸入姓名或教會／機構名稱" />
+        </div>
+
+        <div class="form-group">
+          <label for="donorContact">聯絡電話或電郵 *</label>
+          <input id="donorContact" type="text" required placeholder="例如：9xxx xxxx 或 name@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label>奉獻形式</label>
+          <div class="radio-row">
+            <label><input type="radio" name="freq" value="單次奉獻" checked /> 單次奉獻</label>
+            <label><input type="radio" name="freq" value="每月定期" /> 每月定期</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="amountInput">承諾奉獻金額（HK$）*</label>
+          <input id="amountInput" type="number" min="1" step="1" value="300" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fundChoice">奉獻用途意向</label>
+          <select id="fundChoice">
+            <option value="兩項並重（營運可持續基金 ＋ 香港天道福音中心）">兩項並重（營運可持續基金 ＋ 香港天道福音中心）</option>
+            <option value="營運可持續基金（目標 HK$1.5M–2.0M）">營運可持續基金（目標 HK$1.5M–2.0M）</option>
+            <option value="香港天道福音中心拓展基金（目標 HK$0.5M）">香港天道福音中心拓展基金（目標 HK$0.5M）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="methodChoice">擬採用之奉獻方法</label>
+          <select id="methodChoice">
+            <option value="1. 網上轉帳／ATM轉帳／直接存入戶口">1. 網上轉帳／ATM轉帳／直接存入戶口</option>
+            <option value="2. 自動轉帳">2. 自動轉帳</option>
+            <option value="3. 轉數快（5345-2572）">3. 轉數快（5345-2572）</option>
+            <option value="4. 郵寄支票">4. 郵寄支票</option>
+            <option value="5. 以信用卡捐款">5. 以信用卡捐款</option>
+            <option value="6. 以支付寶捐款">6. 以支付寶捐款</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input id="needReceipt" type="checkbox" checked /> 需要正式奉獻收據（凡 HK$100 或以上可憑收據獲扣減稅項）
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="remarks">代禱／留言（選填）</label>
+          <textarea id="remarks" rows="2" placeholder="願與天道書樓及香港天道福音中心同心禱告……"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">確認奉獻承諾並產生摘要</button>
+      </form>
+
+      <div id="pledgeSummary" class="pledge-summary" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logos">
+        <span class="footer-logo-box">
+          <img src="TDPH logo-174x45.png" alt="天道書樓 Tien Dao Publishing House" />
+        </span>
+        <span class="footer-logo-box">
+          <img src="Tiendao TDGC logo.png" alt="香港天道福音中心" />
+        </span>
+        <div>
+          <strong>天道書樓有限公司 Tien Dao Publishing House Ltd.</strong><br />
+          地址：香港九龍新蒲崗雙喜街9號匯達商業中心22樓
+        </div>
+      </div>
+      <div>
+        查詢電話：2362 3903 ｜ 電郵：donation@tiendao.org.hk<br />
+        WhatsApp 憑證傳交：(852) 5345 2572 方姊妹收
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tierButtons = document.querySelectorAll(".tier-btn");
+    const amountInput = document.getElementById("amountInput");
+    const freqRadios = document.querySelectorAll('input[name="freq"]');
+    const methodChoice = document.getElementById("methodChoice");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "已複製 ✓";
+        btn.classList.add("copied");
+        showToast(`已複製${btn.dataset.label || "內容"}：${text}`);
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1800);
+      } catch {
+        showToast("複製失敗，請手動選取複製");
+      }
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+    });
+
+    function syncPaymentAmounts() {
+      const val = Number(amountInput.value) || 0;
+      const formatted = val.toLocaleString();
+      document.getElementById("ccAmountDisplay").textContent = formatted;
+      document.getElementById("alipayAmountDisplay").textContent = formatted;
+      document.getElementById("alipayStepAmt").textContent = formatted;
+    }
+
+    tierButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tierButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        amountInput.value = btn.dataset.amount;
+        freqRadios.forEach((r) => {
+          r.checked = r.value === btn.dataset.freq;
+        });
+        syncPaymentAmounts();
+      });
+    });
+
+    amountInput.addEventListener("input", syncPaymentAmounts);
+
+    document.getElementById("ccDemoBtn").addEventListener("click", () => {
+      const ccType = document.getElementById("ccType").value;
+      const amt = Number(amountInput.value || 0).toLocaleString();
+      methodChoice.value = "5. 以信用卡捐款";
+      const fb = document.getElementById("ccFeedback");
+      fb.textContent = `已記錄信用卡捐款示意：${ccType}｜金額 HK$${amt}。正式上線時將連接官方信用卡收款閘道。`;
+      fb.classList.add("show");
+    });
+
+    document.getElementById("alipayDemoBtn").addEventListener("click", () => {
+      const amt = Number(amountInput.value || 0).toLocaleString();
+      methodChoice.value = "6. 以支付寶捐款";
+      const fb = document.getElementById("alipayFeedback");
+      fb.textContent = `已記錄支付寶捐款示意：金額 HK$${amt}。完成掃碼付款後，請將憑證截圖傳送至 WhatsApp (852) 5345 2572 或 emily@tiendao.org.hk 方姊妹收。`;
+      fb.classList.add("show");
+    });
+
+    document.getElementById("pledgeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("donorName").value.trim();
+      const contact = document.getElementById("donorContact").value.trim();
+      const freq = document.querySelector('input[name="freq"]:checked').value;
+      const amount = Number(amountInput.value);
+      const fund = document.getElementById("fundChoice").value;
+      const method = methodChoice.value;
+      const receipt = document.getElementById("needReceipt").checked;
+      const remarks = document.getElementById("remarks").value.trim();
+      const taxEligible = amount >= 100;
+
+      const summary = document.getElementById("pledgeSummary");
+      summary.innerHTML = `
+        <strong>已產生你的奉獻承諾摘要：</strong><br />
+        奉獻者：${escapeHtml(name)}（${escapeHtml(contact)}）<br />
+        承諾金額：<strong>HK$${amount.toLocaleString()}</strong>（${freq}）<br />
+        用途意向：${escapeHtml(fund)}<br />
+        奉獻方法：${escapeHtml(method)}<br />
+        收據／扣稅提示：${receipt ? (taxEligible ? "需要收據（HK$100 或以上，可憑收據獲扣減稅項）" : "需要收據（註：根據香港稅務條例，HK$100 或以上方可憑收據獲扣減稅項）") : "不需另發收據"}<br />
+        ${remarks ? `留言：${escapeHtml(remarks)}<br />` : ""}
+        <br />
+        <strong>下一步：</strong>請完成轉帳／支票／付款後，將憑證或支票傳交 WhatsApp (852) 5345 2572 方姊妹、電郵 emily@tiendao.org.hk 方姊妹，或郵寄至新蒲崗雙喜街9號匯達商業中心22樓天道書樓會計部葉姊妹收。
+      `;
+      summary.classList.add("show");
+      summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    syncPaymentAmounts();
+  </script>
+</body>
+</html>
